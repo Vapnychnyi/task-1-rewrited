@@ -18,8 +18,15 @@ def reverse_text(text: str) -> str:
         right = end - 1
 
         while left < right:
-            if listed_text[left].isalpha() and listed_text[right].isalpha():
-                listed_text[left], listed_text[right] = listed_text[right], listed_text[left]
+            if not listed_text[left].isalpha():
+                left += 1
+                continue
+
+            if not listed_text[right].isalpha():
+                right -= 1
+                continue
+
+            listed_text[left], listed_text[right] = listed_text[right], listed_text[left]
             left += 1
             right -=1
 
